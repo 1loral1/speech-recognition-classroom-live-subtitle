@@ -1,7 +1,17 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 #[tauri::command]
-fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
+async fn greet() -> () {
+    _ = test_python_server().await.map_err(|e| format!("{}", e));
+}
+
+async fn test_python_server() -> Result<(), reqwest::Error> {
+    let body = reqwest::get("http://127.0.0.1:8000/")
+    .await?
+    .text()
+    .await?;
+
+    println!("{}", body);
+    Ok(())
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
