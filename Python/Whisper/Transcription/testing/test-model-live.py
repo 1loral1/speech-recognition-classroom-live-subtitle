@@ -32,7 +32,7 @@ PAUSE_SECONDS = 0.8
 CHANNELS = 1
 
 OUTPUT_FILE = "./recordedAudio.wav"
-MODEL_DIR = Path(__file__).parent.parent / "Model"
+MODEL_DIR = Path(__file__).parent.parent.parent / "Model"
 
 if torch.cuda.is_available():
     device = "cuda"
